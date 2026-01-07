@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yahya Institute of Nursing and Allied Health Sciences - Student Information Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #F5DEB3 0%, #FFFFFF 100%);
+            color: #8B4513;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: #FFFFFF;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        nav {
+            background: #8B4513;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #FFFFFF;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background: #D2B48C;
+            color: #8B4513;
+            padding: 10px 15px;
+            border-radius: 25px;
+            transform: scale(1.05);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #8B4513;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .card h2 {
+            color: #8B4513;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .card h2 i {
+            margin-right: 10px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            background: #8B4513;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn:hover {
+            background: #D2B48C;
+            color: #8B4513;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .announcement {
+            background: linear-gradient(135deg, #F5DEB3 0%, #FFFFFF 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 5px solid #8B4513;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .announcement:hover {
+            background: #8B4513;
+            color: #FFFFFF;
+        }
+        .announcement-content {
+            display: none;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background-color: #FFFFFF;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #8B4513;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .modal-content h2 {
+            color: #8B4513;
+            text-align: center;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #8B4513;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .modal-content .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .close {
+            color: #8B4513;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #D2B48C;
+        }
+        /* Student Dashboard Styles */
+        .student-dashboard {
+            display: none;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .student-dashboard h1 {
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+        .student-dashboard .welcome {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .logout-btn {
+            background: #D2B48C;
+            color: #8B4513;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .logout-btn:hover {
+            background: #8B4513;
+            color: #FFFFFF;
+        }
+        footer {
+            background: #8B4513;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            nav a { display: block; margin: 10px 0; }
+            .button-group { flex-direction: column; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1><i class="fas fa-heartbeat"></i> Yahya Institute of Nursing and Allied Health Sciences</h1>
+        <p>THE NAME OF EXCELLENCE</p>
+    </div>
+    
+    <nav id="mainNav">
+        <a href="#announcements"><i class="fas fa-bullhorn"></i> Announcements</a>
+        <a href="#student-info"><i class="fas fa-user-graduate"></i> Student Info</a>
+        <a href="#resources"><i class="fas fa-book"></i> Resources</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="#" onclick="openModal()"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </nav>
+    
+    <div id="mainContent" class="container">
+        <section id="announcements" class="card">
+            <h2><i class="fas fa-newspaper"></i> Latest Announcements</h2>
+            <div class="announcement" onclick="toggleContent(this)">
+                <h3>Enrollment for Fall Semester 2026</h3>
+                <div class="announcement-content">
+                    <p>Applications for nursing and allied health programs are now open. Deadline: August 31, 2026. Apply today!</p>
+                </div>
+            </div>
+            <div class="announcement" onclick="toggleContent(this)">
+                <h3>Health Sciences Seminar</h3>
+                <div class="announcement-content">
+                    <p>Join us for a virtual seminar on patient care innovations on September 15, 2023. Register now.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="student-info" class="card">
+            <h2><i class="fas fa-id-card"></i> Student Information</h2>
+            <p>Access your grades, schedules, and personal details here. Log in to the LMS for full access.</p>
+            <div class="button-group">
+                <button class="btn" onclick="handleAction('View Transcript')"><i class="fas fa-file-alt"></i> View Transcript</button>
+                <button class="btn" onclick="handleAction('Course Registration')"><i class="fas fa-calendar-check"></i> Course Registration</button>
+                <button class="btn" onclick="handleAction('Fee Payment')"><i class="fas fa-credit-card"></i> Fee Payment</button>
+            </div>
+        </section>
+        
+        <section id="resources" class="card">
+            <h2><i class="fas fa-tools"></i> Educational Resources</h2>
+            <p>Explore study materials, research papers, and tools for nursing and allied health sciences.</p>
+            <div class="button-group">
+                <button class="btn" onclick="handleAction('Library Access')"><i class="fas fa-university"></i> Library Access</button>
+                <button class="btn" onclick="handleAction('Online Journals')"><i class="fas fa-journal-whills"></i> Online Journals</button>
+                <button class="btn" onclick="handleAction('Clinical Guidelines')"><i class="fas fa-clipboard-list"></i> Clinical Guidelines</button>
+            </div>
+        </section>
+        
+        <section id="contact" class="card">
+            <h2><i class="fas fa-phone"></i> Contact Us</h2>
+            <p>For inquiries, email: info@nursinginstitute.edu.pk or call: +92-123-4567890.</p>
+            <p><i class="fas fa-map-marker-alt"></i> Address: [Your Address Here]</p>
+        </section>
+    </div>
+    
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="student-dashboard">
+        <h1><i class="fas fa-user-graduate"></i> Student Dashboard</h1>
+        <p class="welcome">Welcome, <span id="userName"></span>! Access your personalized tools below.</p>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2><i class="fas fa-file-alt"></i> View Transcript</h2>
+                <p>Check your academic records and grades.</p>
+                <button class="btn" onclick="handleAction('View Transcript')">Access Now</button>
+            </div>
+            <div class="card">
+                <h2><i class="fas fa-calendar-check"></i> Course Registration</h2>
+                <p>Register for upcoming courses.</p>
+                <button class="btn" onclick="handleAction('Course Registration')">Register</button>
+            </div>
+            <div class="card">
+                <h2><i class="fas fa-credit-card"></i> Fee Payment</h2>
+                <p>Pay your tuition and fees securely.</p>
+                <button class="btn" onclick="handleAction('Fee Payment')">Pay Now</button>
+            </div>
+            <div class="card">
+                <h2><i class="fas fa-university"></i> Library Access</h2>
+                <p>Browse digital resources and books.</p>
+                <button class="btn" onclick="handleAction('Library Access')">Explore</button>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Student Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="text" id="studentId" placeholder="Student ID" required>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Yahya Institute of Nursing and Allied Health Sciences. All rights reserved. <i class="fas fa-heart"></i></p>
+    </footer>
+    
+    <script>
+        function toggleContent(element) {
+            const content = element.querySelector('.announcement-content');
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        }
+        function handleAction(action) {
+            alert(`Redirecting to ${action}... (Replace with actual link or function)`);
+            // Example: window.location.href = `/${action.toLowerCase().replace(' ', '-')}.html`;
+        }
+        function openModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        function showDashboard(username) {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('studentDashboard').style.display = 'block';
+            document.getElementById('userName').textContent = username;
+            document.getElementById('mainNav').style.display = 'none';
+        }
+        function showMainSite() {
+            document.getElementById('mainContent').style.display = 'grid';
+            document.getElementById('studentDashboard').style.display = 'none';
+            document.getElementById('mainNav').style.display = 'block';
+        }
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            showMainSite();
+            alert('Logged out successfully.');
+        }
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const studentId = document.getElementById('studentId').value;
+            if (username && studentId) {
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('username', username);
+                closeModal();
+                showDashboard(username);
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+        // Check login status on page load
+        window.onload = function() {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                const username = localStorage.getItem('username');
+                showDashboard(username);
+            }
+        };
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (!this.onclick) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
